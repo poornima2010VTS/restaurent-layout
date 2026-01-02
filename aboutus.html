@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BookMyTable Header</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== TOP NAV ===== */
+.top-nav {
+    background: #b89a5a;
+    padding: 8px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    margin-right: 22px;
+}
+
+.top-nav a:last-child {
+    margin-right: 0;
+}
+
+/* ===== MAIN HEADER ===== */
+.header {
+    background: #d7c29b;
+    padding: 12px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo h2 {
+    font-size: 22px;
+    color: #8b6b2e;
+}
+
+.logo span {
+    font-size: 11px;
+    color: #555;
+}
+
+/* Search */
+.search-box {
+    background: #fff;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    padding: 6px 15px;
+    width: 420px;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 14px;
+}
+
+.search-box button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* Icons */
+.icons {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.icon {
+    font-size: 18px;
+    cursor: pointer;
+    color: #8b6b2e;
+}
+
+.profile {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5ecdf;
+}
+
+/* ===== ABOUT SECTION ===== */
+.about {
+    padding: 50px 80px;
+    text-align: center;
+}
+
+.about h2 {
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.about p {
+    max-width: 900px;
+    margin: auto;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* ===== IMAGE SECTION ===== */
+.about-image img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+}
+
+/* ===== FOOTER TOP ===== */
+.footer-top {
+    background: #c3a873;
+    padding: 40px 80px;
+}
+
+.footer-columns {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.footer-column h4 {
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #f5f5f5;
+    cursor: pointer;
+}
+
+/* ===== CITY LINKS ===== */
+.footer-cities {
+    border-top: 1px solid rgba(255,255,255,0.4);
+    margin-top: 25px;
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #fff;
+}
+
+/* ===== FOOTER BOTTOM ===== */
+.footer-bottom {
+    background: #2f2f2f;
+    color: #fff;
+    padding: 20px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.social-icons span {
+    margin-right: 15px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.contact-info p {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP NAV -->
+<div class="top-nav">
+    <div>
+    <a href="index.html" >Home1</a>
+    <a href="Reservation.html">Reservation</a>
+    <a href="blog.html">Blog</a>
+    <a href="aboutus.html">About us</a>
+    <a href="contactus.html">Contact us</a>
+    <a href="help.html">Help</a>
+    </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+
+    <!-- LOGO -->
+    <div class="logo">
+        <h2>Book<span style="color:#000">mytable</span></h2>
+        <span>Never wait for your meal</span>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-box">
+        <input type="text" placeholder="Search">
+        <button>🔍</button>
+    </div>
+
+    <!-- ICONS -->
+    <div class="icons">
+        <span class="icon">🔔</span>
+        <span class="icon">🎧</span>
+        <span class="icon">❤️</span>
+        <img class="profile" src="https://i.pravatar.cc/150?img=3" alt="Profile">
+    </div>
+
+</div>
+
+<!-- ABOUT US -->
+<section class="about">
+    <h2>About Us</h2>
+
+    <p>
+        At DineReserve we bring you a seamless dining experience by letting you reserve your favorite
+        restaurant table with just a few clicks. Whether it's a romantic dinner, a family celebration
+        or a business lunch we help you skip the queue and get the best seat in the house.
+    </p>
+
+    <p>
+        With real-time availability, curated restaurant listings, and instant booking confirmation,
+        dining out has never been this convenient. Our mission is simple – make every meal an
+        occasion worth remembering.
+    </p>
+</section>
+
+<!-- IMAGE -->
+<div class="about-image">
+    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de" alt="Restaurant">
+</div>
+
+<!-- FOOTER TOP -->
+<footer class="footer-top">
+
+    <div class="footer-columns">
+        <div class="footer-column">
+            <h4>Company</h4>
+            <ul>
+                <li>About Us</li>
+                <li>Contact Us</li>
+                <li>Customer Reviews</li>
+                <li>Add Your Restaurant</li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h4>Policy Info</h4>
+            <ul>
+                <li>Terms & Conditions</li>
+                <li>Cookies Policy</li>
+                <li>Cancellation Policy</li>
+                <li>Privacy Policy</li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h4>Cities</h4>
+            <ul>
+                <li>Chennai</li>
+                <li>Bangalore</li>
+                <li>Hyderabad</li>
+                <li>Mumbai</li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h4>Help</h4>
+            <ul>
+                <li>Booking Status</li>
+                <li>Add Restaurant</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-cities">
+        <span>Restaurant in Chennai</span>
+        <span>Restaurant in Bangalore</span>
+        <span>Restaurant in Hyderabad</span>
+        <span>Restaurant in Mumbai</span>
+    </div>
+
+</footer>
+
+<!-- FOOTER BOTTOM -->
+<div class="footer-bottom">
+
+    <div>
+        © 2025 Book My Table.Co.in. All rights reserved.
+    </div>
+
+    <div class="social-icons">
+        <span>📘</span>
+        <span>🐦</span>
+        <span>📸</span>
+    </div>
+
+    <div class="contact-info">
+        <p>📞 (123) 8940-985498</p>
+        <p>✉ info@bookmytable.com</p>
+        <p>📍 Chennai 54375387</p>
+    </div>
+
+</div>
+
+</body>
+</html>

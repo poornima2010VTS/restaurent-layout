@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book My Table</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+.top-bar {
+  background: #c7a76c;
+}
+
+.nav {
+  padding: 12px 40px;
+}
+
+.nav a {
+  color: white;
+  text-decoration: none;
+  margin-right: 25px;
+  font-size: 14px;
+}
+
+/* SEARCH BAR */
+.search-bar {
+  background: #f3eadb;
+  display: flex;
+  align-items: center;
+  padding: 15px 40px;
+  gap: 15px;
+}
+
+.logo h2 {
+  color: #b58a42;
+}
+
+.logo span {
+  color: black;
+}
+
+.logo p {
+  font-size: 12px;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 10px 15px;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+}
+
+.search-btn {
+  border-radius: 50%;
+  padding: 10px 12px;
+  border: none;
+  cursor: pointer;
+}
+
+.register-btn {
+  background: #c7a76c;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* HERO */
+.hero {
+  height: 300px;
+  background: url("firstpagehero.png") center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero h1 {
+  color: white;
+  background: rgba(0,0,0,0.4);
+  padding: 20px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+/* CAROUSEL */
+.city-section {
+  background: #f8f1e5;
+  padding: 40px;
+  text-align: center;
+}
+
+.carousel {
+    width: 100%;
+    overflow: hidden;
+    padding: 20px 0;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 20px;
+  will-change: transform;
+}
+
+.carousel-card {
+  min-width: 300px;
+   text-align: center;
+}
+
+.carousel-card img {
+  width: 100%;
+  height: 200px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.carousel-card p {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+/* HOW IT WORKS */
+.how-it-works {
+  background: #f3eadb;
+  padding: 40px;
+  text-align: center;
+}
+
+.steps {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 30px;
+}
+
+.step {
+  font-size: 30px;
+}
+
+.step p {
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+
+/* ===== RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===== COLORS ===== */
+:root{
+  --gold:#c2a46b;
+  --light:#f6efe2;
+  --dark:#2f2f2f;
+  --text:#fff;
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials{
+  background:var(--gold);
+  padding:40px 0;
+  display:flex;
+  justify-content:center;
+  gap:100px;
+  color:white;
+}
+
+.testimonial{
+  text-align:center;
+}
+
+.testimonial img{
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.stars{
+  color:#ffd700;
+  font-size:14px;
+  margin:5px 0;
+}
+
+/* ===== MAP + NEWSLETTER ===== */
+.top-footer{
+  display:flex;
+  background:var(--light);
+}
+
+.map{
+  flex:1;
+}
+
+.map iframe{
+  width:100%;
+  height:100%;
+  border:none;
+}
+
+.newsletter{
+  flex:1;
+  padding:40px;
+}
+
+.newsletter h2{
+  margin-bottom:20px;
+}
+
+.newsletter input{
+  padding:12px;
+  width:65%;
+  border-radius:8px;
+  border:none;
+  outline:none;
+}
+
+.newsletter button{
+  padding:12px 20px;
+  border:none;
+  border-radius:8px;
+  background:var(--gold);
+  color:white;
+  cursor:pointer;
+}
+
+/* ===== FOOTER LINKS ===== */
+.footer-links{
+  background:var(--gold);
+  padding:40px;
+}
+
+.links-row{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+
+.footer-col h4{
+  color:white;
+  margin-bottom:10px;
+}
+
+.footer-col ul{
+  list-style:none;
+}
+
+.footer-col ul li{
+  margin:8px 0;
+  color:white;
+  font-size:14px;
+}
+
+/* ===== BOTTOM LINKS ===== */
+.city-links{
+  display:flex;
+  justify-content:space-between;
+  margin-top:30px;
+  color:white;
+  font-size:13px;
+}
+
+/* ===== BOTTOM BAR ===== */
+.bottom-bar{
+  background:var(--dark);
+  color:white;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.socials i{
+  margin:0 8px;
+  cursor:pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .testimonials{
+    flex-direction:column;
+    gap:30px;
+  }
+  .top-footer{
+    flex-direction:column;
+  }
+  .newsletter input{
+    width:100%;
+    margin-bottom:10px;
+  }
+}
+</style>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="top-bar">
+  <div class="nav">
+    <a href="#">Home</a>
+    <a href="#">Reservation</a>
+    <a href="#">Blog</a>
+    <a href="#">About us</a>
+    <a href="#">Contact us</a>
+    <a href="#">Help</a>
+  </div>
+
+  <div class="search-bar">
+    <div class="logo">
+      <h2>Book<span>mytable</span></h2>
+      <p>Never wait for your meal</p>
+    </div>
+
+    <input type="text" placeholder="Search">
+    <button class="search-btn">🔍</button>
+    <button class="register-btn">Register</button>
+  </div>
+</header>
+
+<!-- ================= HERO SECTION ================= -->
+<section class="hero">
+  <h1>
+    Book Table at your favourite restaurant and<br>
+    get served instantly
+  </h1>
+</section>
+
+<!-- ================= CAROUSEL SECTION ================= -->
+<section class="city-section">
+  <h2>Explore restaurant your city</h2>
+
+  <div class="carousel">
+    <div class="carousel-track" id="carouselTrack">
+
+      <div class="carousel-card">
+        <img src="BANGALORE.png">
+        <p>Bangalore</p>
+      </div>
+
+      <div class="carousel-card">
+        <img src="MUMBAI.png">
+        <p>Mumbai</p>
+      </div>
+
+      <div class="carousel-card">
+        <img src="DELHI.png">
+        <p>Delhi</p>
+      </div>
+      <div class="carousel-card">
+        <img src="CHENNAI.png">
+        <p>Chennai</p>
+      </div>
+      <!-- Duplicate loop -->
+      <div class="carousel-card">
+        <img src="BANGALORE.png">
+        <p>Bangalore</p>
+      </div>
+
+      <div class="carousel-card">
+        <img src="MUMBAI.png">
+        <p>Mumbai</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="how-it-works">
+  <h2>How it works</h2>
+
+  <div class="steps">
+    <div class="step">🔍<p>Search restaurant</p></div>
+    <div class="step">📅<p>Select date/time</p></div>
+    <div class="step">🪑<p>Reserve your table</p></div>
+    <div class="step">🍽️<p>Get served instantly</p></div>
+  </div>
+</section>
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials">
+  <div class="testimonial">
+    <img src="https://i.pravatar.cc/100?img=1">
+    <p>Aman p.</p>
+    <div class="stars">★★★★★</div>
+    <small>Great and excellent service</small>
+  </div>
+
+  <div class="testimonial">
+    <img src="https://i.pravatar.cc/100?img=2">
+    <p>David.p</p>
+    <div class="stars">★★★★★</div>
+    <small>Great and excellent service</small>
+  </div>
+
+  <div class="testimonial">
+    <img src="https://i.pravatar.cc/100?img=3">
+    <p>Gopi.p</p>
+    <div class="stars">★★★★★</div>
+    <small>Flexible Service</small>
+  </div>
+</section>
+
+<!-- ===== MAP + NEWSLETTER ===== -->
+<section class="top-footer">
+  <div class="map">
+    <iframe 
+      src="https://www.google.com/maps?q=chennai&output=embed">
+    </iframe>
+  </div>
+
+  <div class="newsletter">
+    <h2>Get offers in Your Inbox</h2>
+    <input type="email" placeholder="Enter your mail">
+    <button onclick="subscribe()">Subscribe</button>
+  </div>
+</section>
+
+<!-- ===== FOOTER LINKS ===== -->
+<section class="footer-links">
+  <div class="links-row">
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li>About Us</li>
+        <li>Contact Us</li>
+        <li>Customer Reviews</li>
+        <li>Add Your Restaurant</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Policy Info</h4>
+      <ul>
+        <li>Terms & Conditions</li>
+        <li>Cookies Policy</li>
+        <li>Cancellation Policy</li>
+        <li>Privacy Policy</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Cities</h4>
+      <ul>
+        <li>Chennai</li>
+        <li>Bangalore</li>
+        <li>Hyderabad</li>
+        <li>Mumbai</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li>Booking Status</li>
+        <li>Add Restaurant</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="city-links">
+    <p>Restaurant in Chennai</p>
+    <p>Restaurant in Bangalore</p>
+    <p>Restaurant in Hyderabad</p>
+    <p>Restaurant in Mumbai</p>
+  </div>
+</section>
+
+<!-- ===== BOTTOM BAR ===== -->
+<footer class="bottom-bar">
+  <p>© 2025 Book My Table.Co.in. All rights reserved.</p>
+
+  <div class="socials">
+    <i>📘</i>
+    <i>🐦</i>
+    <i>📸</i>
+  </div>
+
+  <div>
+    <p>📞 (123) 8940-985498</p>
+    <p>✉ info@bookmytable.com</p>
+    <p>📍 Chennai 54375387</p>
+  </div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const track = document.getElementById("carouselTrack");
+    const cards = document.querySelectorAll(".carousel-card");
+
+    const gap = 20;
+    const cardWidth = cards[0].offsetWidth + gap;
+    // const maxTranslate = (cards.length - 1) * cardWidth;
+     const maxTranslate = (1.5) * cardWidth;
+    let position = 0;
+    let direction = -1; // -1 = right → left, 1 = left → right
+    const speed = 0.9; // smaller = slower, larger = faster
+
+    function animate() {
+        position += speed * direction;
+
+        // Reverse direction smoothly
+        if (position <= -maxTranslate) {
+            direction = 1;
+        }
+        if (position >= 0) {
+            direction = -1;
+        }
+
+        track.style.transform = `translateX(${position}px)`;
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+});
+
+function subscribe(){
+  alert("Subscribed Successfully!");
+}
+</script>
+
+</body>
+</html>

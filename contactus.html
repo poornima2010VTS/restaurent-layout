@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Book My Table - Contact</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f6ecdd;
+}
+
+/* ================= TOP MENU ================= */
+.top-menu{
+    background:#bfa36a;
+    padding:12px 40px;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+}
+
+.top-menu a{
+    color:white;
+    margin:0 12px;
+    text-decoration:none;
+}
+
+/* ================= HEADER ================= */
+.header{
+    background:#efe3d1;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.search-box{
+    width:40%;
+    padding:8px 15px;
+    border-radius:20px;
+    border:none;
+}
+
+/* ================= CONTACT CARD ================= */
+.contact-section{
+    padding:40px 0;
+}
+
+.contact-card{
+    background:white;
+    width:70%;
+    margin:auto;
+    padding:40px;
+    border-radius:20px;
+}
+
+.contact-card h2{
+    text-align:center;
+    letter-spacing:4px;
+    margin-bottom:30px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+label{
+    font-size:14px;
+    font-weight:bold;
+}
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    border-radius:6px;
+    border:1px solid #d4b483;
+    margin-top:6px;
+}
+
+textarea{
+    height:110px;
+    resize:none;
+}
+
+.support{
+    margin-top:20px;
+    font-size:14px;
+}
+
+.submit-btn{
+    background:#bfa36a;
+    color:white;
+    border:none;
+    padding:12px 40px;
+    border-radius:6px;
+    cursor:pointer;
+    float:right;
+}
+
+/* ================= HOME PAGE ================= */
+#home{
+    display:none;
+    background:white;
+    width:70%;
+    margin:60px auto;
+    padding:35px;
+    border-radius:15px;
+}
+
+#home h2{
+    color:#bfa36a;
+    margin-bottom:15px;
+}
+
+/* ================= IMAGE ================= */
+.contact-image img{
+    width:100%;
+    display:block;
+}
+
+/* ================= FOOTER ================= */
+.footer{
+    background:#bfa36a;
+    padding:35px;
+    color:white;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    font-size:14px;
+}
+
+.bottom-footer{
+    background:#333;
+    color:white;
+    text-align:center;
+    padding:15px;
+    font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= TOP MENU ================= -->
+<div class="top-menu">
+    <div>
+    <a href="index.html" >Home1</a>
+    <a href="Reservation.html">Reservation</a>
+    <a href="blog.html">Blog</a>
+    <a href="aboutus.html">About us</a>
+    <a href="contactus.html">Contact us</a>
+    <a href="help.html">Help</a>
+    </div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<div class="header">
+    <strong>Bookmytable</strong>
+    <input type="text" class="search-box" placeholder="Search">
+</div>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact-section" id="contact">
+<div class="contact-card">
+    <h2>Contact Us ☎</h2>
+
+    <form id="contactForm">
+        <div class="form-grid">
+            <div>
+                <label>Name</label>
+                <input type="text" id="name" required>
+            </div>
+
+            <div>
+                <label>Email id</label>
+                <input type="email" id="email" required>
+            </div>
+
+            <div>
+                <label>Mobile number</label>
+                <input type="tel" id="mobile" required>
+            </div>
+
+            <div>
+                <label>Message for Query</label>
+                <textarea id="message" required></textarea>
+            </div>
+        </div>
+
+        <div class="support">
+            <strong>Customer Support</strong><br>
+            ☎ Helpline Number : +91 98765 43210
+        </div>
+
+        <button class="submit-btn">Submit</button>
+        <div style="clear:both"></div>
+    </form>
+</div>
+</section>
+
+<!-- ================= HOME PAGE ================= -->
+<section id="home">
+    <h2>Home Page</h2>
+    <p><strong>Submitted Contact Details</strong></p>
+    <p>Name: <span id="hName"></span></p>
+    <p>Email: <span id="hEmail"></span></p>
+    <p>Mobile: <span id="hMobile"></span></p>
+    <p>Message: <span id="hMessage"></span></p>
+</section>
+
+<!-- ================= IMAGE ================= -->
+<div class="contact-image">
+    <img src="https://images.unsplash.com/photo-1521791055366-0d553872125f">
+</div>
+
+<!-- ================= FOOTER ================= -->
+<div class="footer">
+    <div class="footer-grid">
+        <div>
+            <strong>Company</strong><br><br>
+            About Us<br>Contact Us<br>Add Your Restaurant
+        </div>
+        <div>
+            <strong>Policy Info</strong><br><br>
+            Terms & Conditions<br>Cookies Policy<br>Privacy Policy
+        </div>
+        <div>
+            <strong>Cities</strong><br><br>
+            Chennai<br>Bangalore<br>Hyderabad<br>Mumbai
+        </div>
+        <div>
+            <strong>Help</strong><br><br>
+            Booking Status<br>Add Restaurant
+        </div>
+    </div>
+</div>
+
+<div class="bottom-footer">
+    © 2025 Book My Table.Co.in. All rights reserved.
+</div>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    document.getElementById("hName").innerText = name.value;
+    document.getElementById("hEmail").innerText = email.value;
+    document.getElementById("hMobile").innerText = mobile.value;
+    document.getElementById("hMessage").innerText = message.value;
+
+    document.getElementById("home").style.display = "block";
+    document.getElementById("home").scrollIntoView({behavior:"smooth"});
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>

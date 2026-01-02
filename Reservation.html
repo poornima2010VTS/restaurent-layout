@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Book My Table</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===== COLORS ===== */
+:root{
+  --gold:#c2a46b;
+  --light:#f6efe2;
+  --dark:#333;
+}
+
+/* ===== HEADER ===== */
+.top-bar {
+  background: #c7a76c;
+}
+
+.nav {
+  padding: 12px 40px;
+}
+
+.nav a {
+  color: white;
+  text-decoration: none;
+  margin-right: 25px;
+  font-size: 14px;
+}
+
+/* SEARCH BAR */
+.search-bar {
+  background: #f3eadb;
+  display: flex;
+  align-items: center;
+  padding: 15px 40px;
+  gap: 15px;
+}
+
+.logo h2 {
+  color: #b58a42;
+}
+
+.logo span {
+  color: black;
+}
+
+.logo p {
+  font-size: 12px;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 10px 15px;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+}
+
+.search-btn {
+  border-radius: 50%;
+  padding: 10px 12px;
+  border: none;
+  cursor: pointer;
+}
+
+.register-btn {
+  background: #c7a76c;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+/* ===== HERO IMAGE ===== */
+.hero img{
+  width:100%;
+  height:350px;
+  object-fit:cover;
+}
+
+/* ===== TITLE ===== */
+.title{
+  background:var(--light);
+  text-align:center;
+  padding:25px;
+  font-size:22px;
+  font-weight:bold;
+}
+
+/* ===== RESTAURANT LIST ===== */
+.container{
+  padding:40px;
+}
+
+.card{
+  display:flex;
+  background:#fff;
+  margin-bottom:30px;
+  border-radius:8px;
+  overflow:hidden;
+  box-shadow:0 0 8px rgba(0,0,0,0.1);
+}
+
+.card img{
+  width:45%;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:25px;
+  width:55%;
+  position:relative;
+}
+
+.card-content h3{
+  margin-bottom:5px;
+}
+
+.location{
+  font-size:13px;
+  color:#666;
+  margin-bottom:15px;
+}
+
+.desc{
+  font-size:14px;
+  margin-bottom:10px;
+}
+
+.price{
+  color:#8b6b3d;
+  font-weight:bold;
+}
+
+.rating{
+  color:#ffd700;
+  position:absolute;
+  bottom:25px;
+  right:25px;
+}
+
+.heart{
+  position:absolute;
+  top:20px;
+  right:25px;
+  font-size:20px;
+  cursor:pointer;
+  color:#aaa;
+}
+
+.heart.active{
+  color:red;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .card{
+    flex-direction:column;
+  }
+  .card img,
+  .card-content{
+    width:100%;
+  }
+}
+
+/* ===== RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===== COLORS ===== */
+:root{
+  --gold:#c2a46b;
+  --light:#f6efe2;
+  --dark:#2f2f2f;
+}
+
+/* ===== LISTING ===== */
+.listing{
+  padding:40px;
+}
+
+.card{
+  display:flex;
+  background:#fff;
+  border-radius:8px;
+  overflow:hidden;
+  margin-bottom:30px;
+  box-shadow:0 0 8px rgba(0,0,0,0.08);
+}
+
+.card img{
+  width:45%;
+  object-fit:cover;
+}
+
+.card-content{
+  width:55%;
+  padding:25px;
+  position:relative;
+}
+
+.card-content h3{
+  margin-bottom:5px;
+}
+
+.location{
+  font-size:13px;
+  color:#777;
+  margin-bottom:10px;
+}
+
+.line{
+  border-bottom:1px solid #ddd;
+  margin:12px 0;
+}
+
+.desc{
+  font-size:14px;
+  margin-bottom:10px;
+}
+
+.price{
+  color:#8b6b3d;
+  font-weight:bold;
+}
+
+.rating{
+  color:#ffd700;
+  position:absolute;
+  bottom:20px;
+  right:25px;
+}
+
+.heart{
+  position:absolute;
+  top:20px;
+  right:25px;
+  font-size:20px;
+  cursor:pointer;
+  color:#b58b4c;
+}
+
+/* ===== FOOTER ===== */
+.footer{
+  background:var(--gold);
+  padding:40px;
+  color:white;
+}
+
+.footer-row{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+
+.footer-col h4{
+  margin-bottom:10px;
+}
+
+.footer-col ul{
+  list-style:none;
+}
+
+.footer-col li{
+  font-size:14px;
+  margin:8px 0;
+}
+
+/* ===== CITY LINKS ===== */
+.city-links{
+  border-top:1px solid rgba(255,255,255,0.4);
+  margin-top:30px;
+  padding-top:20px;
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+}
+
+/* ===== BOTTOM BAR ===== */
+.bottom-bar{
+  background:var(--dark);
+  color:white;
+  padding:20px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.socials span{
+  margin:0 8px;
+  cursor:pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .card{
+    flex-direction:column;
+  }
+  .card img,
+  .card-content{
+    width:100%;
+  }
+  .footer-row,
+  .city-links,
+  .bottom-bar{
+    flex-direction:column;
+    gap:15px;
+  }
+}
+
+/* ===== LOGIN MODAL ===== */
+.login-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.login-box {
+  background: white;
+  padding: 30px;
+  width: 350px;
+  border-radius: 12px;
+  position: relative;
+  text-align: center;
+}
+
+.login-box h2 {
+  margin-bottom: 20px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  background: #c7a76c;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.login-box img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* Close button */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+<!-- ================= NAVBAR ================= -->
+<header class="top-bar">
+  <div class="nav">
+    <a href="index.html" >Home1</a>
+    <a href="Reservation.html">Reservation</a>
+    <a href="blog.html">Blog</a>
+    <a href="aboutus.html">About us</a>
+    <a href="contactus.html">Contact us</a>
+    <a href="help.html">Help</a>
+  </div>
+
+  <div class="search-bar">
+    <div class="logo">
+      <h2>Book<span>mytable</span></h2>
+      <p>Never wait for your meal</p>
+    </div>
+
+    <input type="text" placeholder="Search">
+    <button class="search-btn">🔍</button>
+   <button class="register-btn" onclick="openLogin()">Register</button>
+  </div>
+</header>
+<!-- HERO -->
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5">
+</div>
+
+<!-- TITLE -->
+<div class="title">
+  Perfect Buffet Restaurant in Chennai
+</div>
+
+<!-- RESTAURANT LIST -->
+<div class="container">
+
+  <!-- CARD 1 -->
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1">
+    <div class="card-content">
+      <span class="heart" onclick="toggleHeart(this)">♡</span>
+      <h3>Grant Buffet</h3>
+      <div class="location">Viman nagar</div>
+      <div class="desc">North Indian, Mohali, Italian, BBQ</div>
+      <div class="desc">Cost for two :</div>
+      <div class="price">Rs.1000</div>
+      <div class="rating">★★★★★</div>
+    </div>
+  </div>
+
+  <!-- CARD 2 -->
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0">
+    <div class="card-content">
+      <span class="heart" onclick="toggleHeart(this)">♡</span>
+      <h3>Spice Chicken</h3>
+      <div class="location">Viman nagar</div>
+      <div class="desc">North Indian, Mohali, Italian, BBQ</div>
+      <div class="desc">Cost for two :</div>
+      <div class="price">Rs.1000</div>
+      <div class="rating">★★★★★</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== RESTAURANT LIST ===== -->
+<section class="listing">
+
+  <!-- CARD 1 -->
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5">
+    <div class="card-content">
+      <span class="heart">♡</span>
+      <h3>Cigreee</h3>
+      <div class="location">Viman nagar</div>
+      <div class="line"></div>
+      <div class="desc">North Indian, Mohali, Italian, BBQ</div>
+      <div class="desc">Cost for two :</div>
+      <div class="price">Rs.1000</div>
+      <div class="rating">★★★★★</div>
+    </div>
+  </div>
+
+  <!-- CARD 2 -->
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1">
+    <div class="card-content">
+      <span class="heart">♡</span>
+      <h3>Taste of Punjab</h3>
+      <div class="location">Viman nagar</div>
+      <div class="line"></div>
+      <div class="desc">North Indian, Mohali, Italian, BBQ</div>
+      <div class="desc">Cost for two :</div>
+      <div class="price">Rs.1000</div>
+      <div class="rating">★★★★★</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-row">
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li>About Us</li>
+        <li>Contact Us</li>
+        <li>Customer Reviews</li>
+        <li>Add Your Restaurant</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Policy Info</h4>
+      <ul>
+        <li>Terms & Conditions</li>
+        <li>Cookies Policy</li>
+        <li>Cancellation Policy</li>
+        <li>Privacy Policy</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Cities</h4>
+      <ul>
+        <li>Chennai</li>
+        <li>Bangalore</li>
+        <li>Hyderabad</li>
+        <li>Mumbai</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li>Booking Status</li>
+        <li>Add Restaurant</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="city-links">
+    <span>Restaurant in Chennai</span>
+    <span>Restaurant in Bangalore</span>
+    <span>Restaurant in Hyderabad</span>
+    <span>Restaurant in Mumbai</span>
+  </div>
+</footer>
+
+<!-- ===== BOTTOM BAR ===== -->
+<div class="bottom-bar">
+  <p>© 2025 Book My Table.Co.in. All rights reserved.</p>
+
+  <div class="socials">
+    <span>📘</span>
+    <span>🐦</span>
+    <span>📸</span>
+  </div>
+
+  <div>
+    <p>📞 (123) 8940-985498</p>
+    <p>✉ info@bookmytable.com</p>
+    <p>📍 Chennai 54375387</p>
+  </div>
+</div>
+<script>
+function toggleHeart(el){
+  el.classList.toggle("active");
+  el.textContent = el.classList.contains("active") ? "♥" : "♡";
+}
+function openLogin() {
+  document.getElementById("loginModal").style.display = "flex";
+}
+
+function closeLogin() {
+  document.getElementById("loginModal").style.display = "none";
+}
+
+function login() {
+  // Prototype behavior
+  document.getElementById("loginForm").style.display = "none";
+  document.getElementById("loginImage").style.display = "block";
+}
+</script>
+
+<!-- ===== LOGIN MODAL ===== -->
+<div class="login-modal" id="loginModal">
+  <div class="login-box">
+    <span class="close-btn" onclick="closeLogin()">×</span>
+
+    <div id="loginForm">
+      <h2>Login</h2>
+      <input type="text" placeholder="Email or Mobile">
+      <input type="password" placeholder="Password">
+      <button onclick="login()">Login</button>
+    </div>
+
+    <!-- IMAGE AFTER LOGIN -->
+    <div id="loginImage" style="display:none;">
+      <img src="after-login.png" alt="After Login Image">
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book My Table</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+.top-bar {
+  background: #c7a76c;
+}
+
+.nav {
+  padding: 12px 40px;
+}
+
+.nav a {
+  color: white;
+  text-decoration: none;
+  margin-right: 25px;
+  font-size: 14px;
+}
+
+/* SEARCH BAR */
+.search-bar {
+  background: #f3eadb;
+  display: flex;
+  align-items: center;
+  padding: 15px 40px;
+  gap: 15px;
+}
+
+.logo h2 {
+  color: #b58a42;
+}
+
+.logo span {
+  color: black;
+}
+
+.logo p {
+  font-size: 12px;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 10px 15px;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+}
+
+.search-btn {
+  border-radius: 50%;
+  padding: 10px 12px;
+  border: none;
+  cursor: pointer;
+}
+
+.register-btn {
+  background: #c7a76c;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* HERO */
+.hero {
+  height: 300px;
+  background: url("firstpagehero.png") center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero h1 {
+  color: white;
+  background: rgba(0,0,0,0.4);
+  padding: 20px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+/* CAROUSEL */
+.city-section {
+  background: #f8f1e5;
+  padding: 40px;
+  text-align: center;
+}
+
+.carousel {
+    width: 100%;
+    overflow: hidden;
+    padding: 20px 0;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 20px;
+  will-change: transform;
+}
+
+.carousel-card {
+  min-width: 300px;
+   text-align: center;
+}
+
+.carousel-card img {
+  width: 100%;
+  height: 200px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.carousel-card p {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+/* ===== SINGLE IMAGE SECTION ===== */
+.prototype-image {
+  width: 100%;
+  padding: 40px;
+  background: #f8f1e5; /* matches your theme */
+}
+
+.prototype-image img {
+  width: 100%;
+  max-width: 1200px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 12px;
+}
+
+/* ===== LOGIN MODAL ===== */
+.login-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.login-box {
+  background: white;
+  padding: 30px;
+  width: 350px;
+  border-radius: 12px;
+  position: relative;
+  text-align: center;
+}
+
+.login-box h2 {
+  margin-bottom: 20px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  background: #c7a76c;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.login-box img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* Close button */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+#profileImg{
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  object-fit: cover;
+}
+</style>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="top-bar">
+  <div class="nav">
+    <a href="index.html" >Home1</a>
+    <a href="Reservation.html">Reservation</a>
+    <a href="blog.html">Blog</a>
+    <a href="aboutus.html">About us</a>
+    <a href="contactus.html">Contact us</a>
+    <a href="help.html">Help</a>
+  </div>
+
+  <div class="search-bar">
+    <div class="logo">
+      <h2>Book<span>mytable</span></h2>
+      <p>Never wait for your meal</p>
+    </div>
+
+    <input type="text" placeholder="Search">
+    <button class="search-btn">🔍</button>
+    <div id="authArea">
+    <button class="register-btn" id="registerBtn" onclick="openLogin()">Register</button>
+
+  <!-- Image shown after login -->
+  <img 
+    src="proffile.png" 
+    id="profileImg" 
+    alt="Profile" 
+    style="display:none;"
+  >
+  </div>
+</header>
+
+<!-- ================= HERO SECTION ================= -->
+<section class="hero">
+  <h1>
+    Book Table at your favourite restaurant and<br>
+    get served instantly
+  </h1>
+</section>
+
+<!-- ================= CAROUSEL SECTION ================= -->
+<section class="city-section">
+  <h2>Explore restaurant your city</h2>
+
+  <div class="carousel">
+    <div class="carousel-track" id="carouselTrack">
+
+      <div class="carousel-card">
+        <img src="BANGALORE.png">
+        <p>Bangalore</p>
+      </div>
+
+      <div class="carousel-card">
+        <img src="MUMBAI.png">
+        <p>Mumbai</p>
+      </div>
+
+      <div class="carousel-card">
+        <img src="DELHI.png">
+        <p>Delhi</p>
+      </div>
+      <div class="carousel-card">
+        <img src="CHENNAI.png">
+        <p>Chennai</p>
+      </div>
+      <!-- Duplicate loop -->
+      <div class="carousel-card">
+        <img src="BANGALORE.png">
+        <p>Bangalore</p>
+      </div>
+
+      <div class="carousel-card">
+        <img src="MUMBAI.png">
+        <p>Mumbai</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+
+<div id="authArea">
+  <button class="register-btn" id="registerBtn" onclick="openLogin()">Register</button>
+
+  <!-- Image shown after login -->
+  <img 
+    src="" 
+    id="profileImg" 
+    alt="Profile" 
+    style="display:none;"
+  >
+</div>
+<!-- ===== SINGLE IMAGE SECTION (PROTOTYPE) ===== -->
+<section class="prototype-image">
+  <img src="bottom.jpg" alt="Prototype section image">
+</section>
+<section class="prototype-image">
+  <img src="bottom.1jpg.jpg" alt="Prototype section image">
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const track = document.getElementById("carouselTrack");
+    const cards = document.querySelectorAll(".carousel-card");
+
+    const gap = 20;
+    const cardWidth = cards[0].offsetWidth + gap;
+    // const maxTranslate = (cards.length - 1) * cardWidth;
+     const maxTranslate = (1.5) * cardWidth;
+    let position = 0;
+    let direction = -1; // -1 = right → left, 1 = left → right
+    const speed = 0.9; // smaller = slower, larger = faster
+
+    function animate() {
+        position += speed * direction;
+
+        // Reverse direction smoothly
+        if (position <= -maxTranslate) {
+            direction = 1;
+        }
+        if (position >= 0) {
+            direction = -1;
+        }
+
+        track.style.transform = `translateX(${position}px)`;
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+});
+
+function subscribe(){
+  alert("Subscribed Successfully!");
+}
+
+function openLogin() {
+  document.getElementById("loginModal").style.display = "flex";
+}
+
+function closeLogin() {
+  document.getElementById("loginModal").style.display = "none";
+}
+
+function login() {
+  // Prototype behavior
+  document.getElementById("loginForm").style.display = "none";
+  document.getElementById("loginImage").style.display = "block";
+}
+
+function openLogin(){
+  document.getElementById("loginModal").style.display = "flex";
+}
+
+function closeLogin(){
+  document.getElementById("loginModal").style.display = "none";
+}
+
+function login(){
+  // Hide register button
+  document.getElementById("registerBtn").style.display = "none";
+
+  // Show profile image
+  document.getElementById("profileImg").style.display = "block";
+
+  // Close modal
+  closeLogin();
+}
+</script>
+
+<!-- ===== LOGIN MODAL ===== -->
+<div class="login-modal" id="loginModal">
+  <div class="login-box">
+    <span class="close-btn" onclick="closeLogin()">×</span>
+
+    <div id="loginForm">
+      <h2>Login</h2>
+      <input type="text" placeholder="Email or Mobile">
+      <input type="password" placeholder="Password">
+      <button onclick="login()">Login</button>
+    </div>
+
+    <!-- IMAGE AFTER LOGIN -->
+    <div id="loginImage" style="display:none;">
+      <img src="after-login.png" alt="After Login Image">
+    </div>
+  </div>
+</div>
+<div class="login-modal" id="loginModal">
+  <div class="login-box">
+    <span class="close-btn" onclick="closeLogin()">×</span>
+
+    <div id="loginForm">
+      <h2>Login</h2>
+      <input type="text" placeholder="Email or Mobile">
+      <input type="password" placeholder="Password">
+      <button onclick="login()">Login</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
